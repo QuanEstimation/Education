@@ -19,12 +19,12 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # 自动创建必要文件夹
 os.makedirs(os.path.join(BASE_DIR, "Img"), exist_ok=True)
-os.makedirs(os.path.join(BASE_DIR, "Doc"), exist_ok=True)
+os.makedirs(os.path.join(BASE_DIR, "doc"), exist_ok=True)
 
 # 挂载静态文件 (保持不变)
 app.mount("/Img", StaticFiles(directory=os.path.join(BASE_DIR, "Img")), name="Img")
 # 挂载静态文件 (保持不变)
-app.mount("/Doc", StaticFiles(directory=os.path.join(BASE_DIR, "Doc")), name="Doc")
+app.mount("/Doc", StaticFiles(directory=os.path.join(BASE_DIR, "doc")), name="Doc")
 
 # Teaching assets and JSON routes are separate from the original research API.
 app.mount("/assets", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="teaching-assets")

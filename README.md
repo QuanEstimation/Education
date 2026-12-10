@@ -23,7 +23,7 @@ An educational web application demonstrating quantum parameter estimation techni
 
 ## Dependencies
 
-- Python 3.8+
+- Python 3.10+ (the guided teaching API uses Pydantic 2)
 - [QuanEstimation](https://github.com/QuanEstimation/QuanEstimation)
 - [QuTiP](https://qutip.org/)
 - FastAPI + Uvicorn

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>QuanEstimation · 原理探索与仿真分析</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/teaching.css">
+  <link rel="stylesheet" href="/assets/cases.css">
+  <script src="/assets/teaching.js?v=20261209-restore" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="QuanEstimation 首页"><span class="brand-mark" aria-hidden="true">Q</span><span><strong>QuanEstimation</strong><small>量子参数估计 · 原理与仿真</small></span></a>
+    <nav class="mode-nav" aria-label="模式导航"><button type="button" data-mode="home" aria-current="page">首页</button><button type="button" data-mode="principles">原理探索</button><a href="/research">仿真分析 <span aria-hidden="true">↗</span></a></nav>
+    <span class="edition">案例贯穿 · 自主探索</span>
+  </header>
+  <main class="page">
+    <section id="home-view">
+      <div class="hero"><p class="eyebrow">从一个量子比特开始</p><h1>看见相位，理解测量。</h1><p class="hero-copy">从量子态出发，经历一次完整的参数估计。<br>把公式、测量数据和物理问题联系起来。</p></div>
+      <div class="mode-cards">
+        <article class="mode-card featured"><p class="eyebrow">循序学习</p><h2>原理探索</h2><p>通过四个递进案例，理解参数编码、测量、统计反演与精度评价。</p><div class="topic"><span class="topic-number">01</span><div><h3>单比特 → MZ → NV 单自旋 → 实际 NV</h3><p>建立方法 · 联系装置 · 分析方案 · 理解实际条件</p></div></div><button type="button" class="button primary" id="start-learning">浏览四个案例 <span aria-hidden="true">→</span></button></article>
+        <article class="mode-card"><p class="eyebrow">进阶探索</p><h2>仿真分析</h2><p>保留完整参数估计和优化工具，可直接选择模块、调节原有参数，自主开展仿真与分析。</p><div class="module-tags"><span>单比特 / 双比特</span><span>贝叶斯与最大似然</span><span>测量与态优化</span></div><a class="button" href="/research">进入现有六个模块 <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="future-topics"><span>案例路线</span><span>01 单比特参数估计</span><span>02 MZ 干涉仪</span><span>03 NV 单自旋磁场估计</span><span>04 实际 NV 磁测量</span></div>
+      <div class="learning-path"><span>学习主线</span><p>量子态 <span>→</span> 相位编码 <span>→</span> 测量概率 <span>→</span> 重复测量 <span>→</span> 参数与精度</p></div>
+    </section>
+
+    <section id="teaching-view" hidden aria-labelledby="lesson-title">
+      <div class="lesson-heading"><div><p class="eyebrow">专题一 / 理想无耗散纯态</p><h1 id="lesson-title">单量子比特相位估计</h1></div><span id="step-counter">第 1 / 4 步</span></div>
+      <nav class="step-nav" aria-label="学习步骤"><button type="button" data-step="0" aria-current="step"><span>1</span>制备与编码</button><button type="button" data-step="1"><span>2</span>选择测量</button><button type="button" data-step="2"><span>3</span>重复测量</button><button type="button" data-step="3"><span>4</span>信息与精度</button></nav>
+      <div class="learning-objective"><span>本步目标</span><p id="learning-objective">观察相位改变时，量子态发生了什么变化。</p></div>
+      <div id="service-status" class="service-status" role="status" aria-live="polite">准备计算…</div>
+      <div class="lab-layout">
+        <aside class="control-panel" aria-label="实验操作">
+          <div id="phase-controls" class="field"><label for="phase">相位 θ <output for="phase" id="phase-value">45°</output></label><input type="range" id="phase" min="0" max="360" step="5" value="45"><div class="range-labels"><span>0°</span><span>360° / 2π</span></div></div>
+          <div id="hidden-phase" class="hidden-phase" hidden><span aria-hidden="true">◇</span><strong>真实相位已隐藏</strong><p>切换基底、收集数据，再提交你的估计。</p></div>
+          <details id="preparation-controls"><summary>探究：为什么要制备叠加态？</summary><div class="field"><label for="alpha">制备角 α <output for="alpha" id="alpha-value">90°</output></label><input type="range" id="alpha" min="0" max="180" step="5" value="90"><div class="preset-buttons"><button type="button" data-alpha="0">|0⟩</button><button type="button" data-alpha="90">等幅叠加</button><button type="button" data-alpha="180">|1⟩</button></div></div></details>
+          <div id="basis-controls" class="field" hidden><label for="basis">测量基底</label><select id="basis"><option value="X">X 基底 · + / −</option><option value="Y">Y 基底 · +y / −y</option><option value="Z">Z 基底 · 0 / 1</option></select></div>
+          <div id="sampling-controls" hidden>
+            <div class="field"><label for="sample-count">本次测量次数 N</label><select id="sample-count"><option value="10">10 次</option><option value="100" selected>100 次</option><option value="1000">1000 次</option></select></div>
+            <button type="button" class="button primary full-width" id="sample-button">模拟测量</button>
+            <label class="checkbox-field"><input type="checkbox" id="practice-mode"><span>估计练习 · 隐藏真实相位</span></label>
+            <div id="practice-controls" hidden><button type="button" class="button full-width subtle" id="new-experiment">新建一轮练习</button><div class="field"><label for="phase-guess">我的相位估计（度）</label><input type="number" id="phase-guess" min="0" max="360" step="1" value="45" inputmode="decimal" required></div><button type="button" class="button full-width" id="reveal-button">提交估计并揭晓</button><p id="guess-result" class="guess-result" role="status" aria-live="polite"></p></div>
+          </div>
+          <div id="precision-controls" class="field" hidden><label for="trials">重复测量次数 N <output for="trials" id="trials-value">100</output></label><input type="range" id="trials" min="10" max="1000" step="10" value="100"><div class="range-labels"><span>10 次</span><span>1000 次</span></div></div>
+          <div class="current-model"><span>当前量子态</span><p id="state-formula">(|0⟩ + e<sup>iθ</sup>|1⟩) / √2</p><small id="preparation-caption">等幅叠加 · α = 90°</small><small>估计参数：相位 θ；精度单位：rad</small></div>
+        </aside>
+
+        <div class="visual-panel">
+          <section class="learning-stage" data-stage="0" aria-label="量子态与相位编码">
+            <div class="panel-heading"><h2>相位在布洛赫球上留下什么？</h2><span id="angle-readout">θ = 45° · 0.785 rad</span></div>
+            <div id="bloch-sphere" class="bloch-sphere" role="img" aria-label="布洛赫球上的量子态"></div>
+            <div class="state-readouts"><span>P(0) <strong id="z-zero">50%</strong></span><span>P(1) <strong id="z-one">50%</strong></span><span>相对相位 <strong id="relative-phase">45°</strong></span></div>
+            <p class="observation" id="state-observation">改变相位，观察方向；改变制备角，观察叠加程度。</p>
+          </section>
+
+          <section class="learning-stage" data-stage="1" hidden aria-label="测量概率">
+            <div class="panel-heading"><h2 id="probability-title">X 基底的测量概率</h2><span>理论概率 · 每次测量仅产生一个结果</span></div>
+            <div class="probability-bars"><div class="probability-row"><div><span id="plus-label">+ 结果</span><strong id="p-plus">85.4%</strong></div><div class="bar-track"><div id="plus-bar" class="bar-fill"></div></div></div><div class="probability-row"><div><span id="minus-label">− 结果</span><strong id="p-minus">14.6%</strong></div><div class="bar-track"><div id="minus-bar" class="bar-fill secondary-fill"></div></div></div></div>
+            <div class="basis-comparison" aria-label="三个测量基底的正向结果概率"><div><span>X 基底 · +</span><strong id="compare-x">85.4%</strong></div><div><span>Y 基底 · +y</span><strong id="compare-y">85.4%</strong></div><div><span>Z 基底 · 0</span><strong id="compare-z">50.0%</strong></div></div>
+            <p class="observation" id="probability-observation">切换基底，并调节相位，观察哪些概率发生变化。</p>
+          </section>
+
+          <section class="learning-stage" data-stage="2" hidden aria-label="重复测量实验">
+            <div class="panel-heading"><h2>从一次随机结果，到一组测量数据</h2><span id="sample-caption">每次结果均来自重新制备的相同量子态</span></div>
+            <div id="sample-placeholder" class="empty-measurements"><span class="empty-mark" aria-hidden="true">· · ·</span><p>点击“模拟测量”，生成一组实际抽样结果。</p></div>
+            <div id="sample-results" hidden><div class="measurement-summary"><div><span id="sample-plus-label">+ 结果</span><strong id="sample-plus">0</strong></div><div><span id="sample-minus-label">− 结果</span><strong id="sample-minus">0</strong></div><div><span>正向结果频率</span><strong id="sample-frequency">0%</strong></div></div><div id="measurement-dots" class="measurement-dots" role="img" aria-label="最近一次测量的结果序列"></div><div class="dot-legend"><span><i></i>正向结果 <i class="negative"></i>反向结果</span><span id="dots-caption">显示最近 100 次</span></div><p id="sample-theory" class="sample-theory"></p></div>
+            <div id="practice-totals" class="practice-totals" hidden><h3>这一轮练习的累计记录</h3><div id="totals-content"></div></div>
+            <details class="inference-hint"><summary>估计提示：怎样把测量频率变成相位？</summary><p>对等幅叠加态，用 X 基底的正向频率估计 cosθ ≈ 2f<sub>X</sub> − 1，用 Y 基底的正向频率估计 sinθ ≈ 2f<sub>Y</sub> − 1。结合两者的正负号判断象限，再给出相位估计。有限次数下会有统计波动。</p></details>
+            <p class="observation">单一基底可能有相位歧义。练习时可以分别收集 X、Y 基底的数据，再作出估计。</p>
+          </section>
+
+          <section class="learning-stage" data-stage="3" hidden aria-label="信息量与精度">
+            <div class="panel-heading"><h2>这套测量方案能获得多少相位信息？</h2><span>信息量与精度下界均针对相位 θ</span></div>
+            <div class="information-summary"><div><span>当前测量 CFI</span><strong id="cfi-value">—</strong><small id="cfi-context"></small></div><div><span>量子态 QFI</span><strong id="qfi-value">—</strong><small>当前量子态的信息上限</small></div><div><span>相位标准差下界</span><strong id="precision-value">—</strong><small id="precision-context">N = 100</small></div></div>
+            <div class="precision-formula"><span>Δθ ≥ 1 / √(N · CFI)</span><span>常规局部无偏估计条件下</span></div>
+            <div class="precision-comparison" aria-label="不同测量次数的理论精度下界"><div><span>N = 10</span><div class="bar-track"><div class="bar-fill" data-precision-bar="10"></div></div><strong data-precision-value="10">—</strong></div><div><span>N = 100</span><div class="bar-track"><div class="bar-fill" data-precision-bar="100"></div></div><strong data-precision-value="100">—</strong></div><div><span>N = 1000</span><div class="bar-track"><div class="bar-fill" data-precision-bar="1000"></div></div><strong data-precision-value="1000">—</strong></div></div>
+            <p class="observation" id="information-note">较短条形表示更小的标准差下界。</p>
+            <a class="button research-bridge" href="/research#tab1">进一步探索频率估计 <span aria-hidden="true">↗</span></a><p class="bridge-note">理想条件下 θ = ωt；含耗散时需按对应动力学重新计算。</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="learning-support"><article><h2>物理解释</h2><p id="physical-explanation"></p></article><article class="thinking-question"><h2>停下来想一想</h2><p id="question-text"></p><div id="answer-options" class="answer-options"></div><button type="button" class="button subtle" id="check-answer">检查理解</button><p id="answer-feedback" role="status" aria-live="polite"></p></article></div>
+      <footer class="lesson-footer"><button type="button" class="button" id="previous-step" disabled>← 上一步</button><span id="lesson-progress">制备与编码</span><button type="button" class="button primary" id="next-step">下一步 →</button></footer>
+    </section>
+    <section id="principles-view" hidden aria-labelledby="principles-title">
+      <div class="hero"><p class="eyebrow">原理探索 / 四个递进案例</p><h1 id="principles-title">从物理过程，走向自主分析。</h1><p class="hero-copy">沿着参数编码、测量、统计反演与精度评价的主线，逐步联系不同的物理系统。</p></div>
+      <div class="case-route" aria-label="案例路线">
+        <article class="case-card"><div class="case-top"><span>案例 01</span><span class="case-status">四步交互学习</span></div><h2>单比特参数估计</h2><p>从相位估计建立方法，再分析频率、演化时间与耗散。</p><p class="case-goal">建立完整的参数估计分析思路</p><button class="button primary" type="button" data-mode="case1">进入案例 →</button></article>
+        <article class="case-card"><div class="case-top"><span>案例 02</span><span class="case-status planned">框架已建立</span></div><h2>MZ 干涉仪</h2><p>联系路径态、相位差与输出计数，把已有方法迁移到光学装置。</p><p class="case-goal">识别对应关系，联系数据反演</p><button class="button" type="button" data-mode="mz">查看案例框架 →</button></article>
+        <article class="case-card"><div class="case-top"><span>案例 03</span><span class="case-status planned">框架已建立</span></div><h2>NV 单自旋磁场估计</h2><p>联系磁场、自旋演化与 Ramsey 过程，分析测量条件和方案选择。</p><p class="case-goal">建立磁场编码模型，比较测量方案</p><button class="button" type="button" data-mode="nv">查看案例框架 →</button></article>
+        <article class="case-card"><div class="case-top"><span>案例 04</span><span class="case-status planned">框架已建立</span></div><h2>实际 NV 磁测量</h2><p>联系荧光读出、有限对比度、噪声与实验资源。</p><p class="case-goal">检查理想模型与实际观测的联系</p><button class="button" type="button" data-mode="real-nv">查看案例框架 →</button></article>
+      </div>
+      <div class="case-bottom"><p>案例提供分析思路。仿真分析保留完整工具，可直接选择模块、自行设置参数并开展探索。</p><a class="button" href="/research">进入仿真分析 ↗</a></div>
+    </section>
+
+    <section id="mz-view" class="case-study future-case" hidden aria-labelledby="mz-title"><div class="lesson-heading"><div><p class="eyebrow">原理探索 / 案例 02 · 框架</p><h1 id="mz-title">MZ 干涉仪</h1></div><button class="button" type="button" data-mode="principles">← 四个案例</button></div><article class="study-section"><h2>把相位估计方法联系到具体光学装置</h2><p>本案例计划围绕单光子路径态、分束器、两臂相位差、输出探测与计数反演展开。从第一个案例中的两个态分量，联系到两条光学路径，识别参数编码和测量过程。</p><ol class="case-sequence"><li>联系路径态与单比特基态，识别相对相位。</li><li>建立选定装置约定下的输出概率，解释干涉信号。</li><li>根据输出计数反推相位，逐步连接最大似然与贝叶斯方法。</li><li>分析有限数据、相位多解及选定非理想条件的影响。</li></ol><p class="case-scope">当前提供案例结构与学习衔接。完整推导、教学数据及专用模型将在后续建设；下面打开的是已有通用模块。</p><div class="case-actions"><button class="button" type="button" data-mode="case1">回看单比特案例</button><a class="button" href="/research#tab4">查看贝叶斯与最大似然 ↗</a><a class="button" href="/research#tab3">查看贝叶斯参数估计 ↗</a></div></article><div class="case-next"><p>进一步把相位编码联系到待测磁场。</p><button class="button" type="button" data-mode="nv">下一案例：NV 单自旋 →</button></div></section>
+    <section id="nv-view" class="case-study future-case" hidden aria-labelledby="nv-title"><div class="lesson-heading"><div><p class="eyebrow">原理探索 / 案例 03 · 框架</p><h1 id="nv-title">NV 单自旋磁场估计</h1></div><button class="button" type="button" data-mode="principles">← 四个案例</button></div><article class="study-section"><h2>从磁场到自旋相位，再到测量信号</h2><p>本案例计划在明确的有效两能级与 Ramsey 模型下，联系磁场、能级差、相位积累与测量，解释如何把待测磁场转化为参数估计问题。</p><ol class="case-sequence"><li>确定有效两能级、待估磁场及已知条件。</li><li>解释 Ramsey 操控与磁场相位编码。</li><li>研究演化时间、相干性与测量方式的影响。</li><li>比较基准方案和改进方案，并说明选择依据。</li></ol><p class="case-scope">当前提供案例结构。专用 NV 模型与具体输入后续适配；已有单比特或测量优化模块不会因从这里进入就自动变成磁场估计。</p><div class="case-actions"><a class="button" href="/research#tab1">查看单比特分析工具 ↗</a><a class="button" href="/research#tab5-1">查看测量优化 ↗</a></div></article><div class="case-next"><p>继续联系自旋测量与实际荧光读出。</p><button class="button" type="button" data-mode="real-nv">下一案例：实际 NV 磁测量 →</button></div></section>
+    <section id="real-nv-view" class="case-study future-case" hidden aria-labelledby="real-nv-title"><div class="lesson-heading"><div><p class="eyebrow">原理探索 / 案例 04 · 框架</p><h1 id="real-nv-title">实际 NV 磁测量</h1></div><button class="button" type="button" data-mode="principles">← 四个案例</button></div><article class="study-section"><h2>检查理想模型与实际观测的联系</h2><p>本案例计划结合初始化、微波操控、荧光读出、有限对比度、噪声与实验资源，分析理想自旋模型怎样连接到实际记录的数据。</p><ol class="case-sequence"><li>确定实验方式与数据来源，识别初始化、操控和读出过程。</li><li>建立测量概率与实际观测信号的联系。</li><li>根据有限数据开展参数反演，分析读出条件的影响。</li><li>综合评价模型假设、资源约束和方案适用范围。</li></ol><p class="case-scope">当前提供案例结构，尚未接入实际 NV 实验数据。后续将明确采用的实验方式、模拟或实验数据及观测模型。</p><div class="case-actions"><button class="button" type="button" data-mode="nv">回看 NV 单自旋框架</button><a class="button" href="/research">进入完整仿真分析 ↗</a></div></article></section>
+
+    <noscript><p class="noscript-message">请启用浏览器的 JavaScript，以使用交互式教学页面。</p></noscript>
+  </main>
+  <footer class="app-footer"><span>QuanEstimation · 单量子比特教学</span><span>案例连接原理与工具；仿真分析保留完整计算功能。</span></footer>
+</body>
+</html>

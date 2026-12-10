@@ -1,0 +1,8 @@
+.teaching-return-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px 22px;min-height:48px;padding:10px 20px;background:#111b29;color:#dce8f5;border-bottom:1px solid #2d4155;font-family:"Microsoft YaHei",system-ui,sans-serif;font-size:14px}
+.teaching-return-nav a{color:#b9c9db;text-decoration:none}.teaching-return-nav a:hover{color:#5cdae8}.teaching-return-nav [aria-current]{color:#5cdae8}
+.teaching-mode-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;min-width:0}
+.teaching-return-nav .lang-switch{position:static;inset:auto;z-index:auto;margin-left:auto;flex-shrink:0;box-shadow:none;padding:3px;gap:4px;backdrop-filter:none}
+.teaching-return-nav .lang-btn{padding:6px 13px}
+.research-case-links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #2d4155;font-size:13px;color:#94a3b8}
+.research-case-links a{color:#5cdae8;text-decoration:none}.research-case-links a:hover{text-decoration:underline}
+@media(max-width:600px){.teaching-return-nav{gap:10px;padding:10px 12px;font-size:12px}.teaching-mode-links{gap:10px 14px}.teaching-return-nav .lang-btn{padding:6px 11px}.research-case-links{font-size:12px}}

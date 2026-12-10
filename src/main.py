@@ -11,17 +11,29 @@ from quantum_estimation import run_bayesian_quantum_estimation
 from quantum_estimation import run_quantum_parameter_estimation
 from quantum_estimation import run_projection_measurement, run_lc_input_measurement, run_rotation_input_measurement
 from quantum_estimation import run_state_optimization
+from teaching_api import router as teaching_router
 
 app = FastAPI()
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # 自动创建必要文件夹
-os.makedirs("./Img", exist_ok=True)
-os.makedirs("./Doc", exist_ok=True)
+os.makedirs(os.path.join(BASE_DIR, "Img"), exist_ok=True)
+os.makedirs(os.path.join(BASE_DIR, "Doc"), exist_ok=True)
 
 # 挂载静态文件 (保持不变)
-app.mount("/Img", StaticFiles(directory="./Img"), name="Img")
+app.mount("/Img", StaticFiles(directory=os.path.join(BASE_DIR, "Img")), name="Img")
 # 挂载静态文件 (保持不变)
-app.mount("/Doc", StaticFiles(directory="./Doc"), name="Doc")
+app.mount("/Doc", StaticFiles(directory=os.path.join(BASE_DIR, "Doc")), name="Doc")
+
+# Teaching assets and JSON routes are separate from the original research API.
+app.mount("/assets", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="teaching-assets")
+app.include_router(teaching_router)
+
+
+@app.get("/research", include_in_schema=False)
+async def research_page():
+    return FileResponse(os.path.join(BASE_DIR, "research.html"))
 
 # --- 原有接口：保持不变 ---
 @app.get("/createImg", response_class=HTMLResponse)
@@ -371,7 +383,7 @@ async def create_img_state_opt(
     except Exception as e:
         raise e 
 
-# --- 原有根路由：保持不变 ---
+# --- 统一首页：教学与科研入口，原科研页面位于 /research ---
 @app.get("/")
 async def root():
-    return FileResponse("./index.html")
+    return FileResponse(os.path.join(BASE_DIR, "teaching.html"))

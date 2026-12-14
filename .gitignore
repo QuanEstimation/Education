@@ -33,3 +33,11 @@ src/Img/
 *.dat
 *.csv
 *.log
+
+# Teaching UI checks and local runtime caches
+verification/
+node_modules/
+julia-depot/
+matplotlib-cache/
+logs/
+tmp/

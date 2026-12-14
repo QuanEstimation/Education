@@ -23,7 +23,7 @@ An educational web application demonstrating quantum parameter estimation techni
 
 ## Dependencies
 
-- Python 3.8+
+- Python 3.10+ (the guided teaching API uses Pydantic 2)
 - [QuanEstimation](https://github.com/QuanEstimation/QuanEstimation)
 - [QuTiP](https://qutip.org/)
 - FastAPI + Uvicorn
@@ -68,3 +68,18 @@ The web interface provides 6 interactive tabs:
 
 - [QuanEstimation Documentation](https://quanestimation.github.io/QuanEstimation/)
 - [QuTiP Documentation](https://qutip.org/docs/latest/)
+
+## Guided teaching interface
+
+The application homepage now offers guided principles and the full simulation
+workspace. The existing six calculation modules and eight calculation endpoints
+remain available at `/research`; `src/index.html` remains in the repository.
+
+The single-qubit lesson covers state preparation and phase encoding, X/Y/Z
+measurements, repeated sampling with a hidden-phase exercise, and CFI/QFI with
+local precision bounds. The lesson is currently presented in Chinese. The
+Mach-Zehnder, NV single-spin and experimental NV pages are explicitly labeled
+case outlines; they do not provide dedicated models or experimental data yet.
+
+The teaching API requires Python 3.10+ and Pydantic 2+. See
+[teaching setup, routes and checks](docs/teaching.md) for dependencies and validation.

@@ -17,7 +17,7 @@ def MakeImg(
     """
     量子费舍尔信息量演化图生成函数。
     修改点：
-    1. 耗散系数由 cam 变量控制 (范围 0~1)。
+    1. 耗散系数由 cam 变量控制 (范围 0~2)。
     2. QFI 计算类型固定为 SLD (对称对数导数)。
     """
     
@@ -57,8 +57,12 @@ def MakeImg(
     # 注意：QFI 计算类型已取消选项，固定为 "SLD"
     I, F = [], []
     for ti in range(1, len(tspan)):
-        # CFI
-        I_tp = CFIM(rho[ti], drho[ti], M=M)
+        # 对当前 |+> 初态和 ±x 投影，零耗散 CFI 的连续极限为 (t-t0)^2。
+        # 使用解析式，避免 CFIM 跳过极小概率项时产生数值尖点。
+        if cam == 0.0:
+            I_tp = (tspan[ti] - tspan[0]) ** 2
+        else:
+            I_tp = CFIM(rho[ti], drho[ti], M=M)
         I.append(I_tp)
         
         # QFI (固定为 SLD)
@@ -76,11 +80,15 @@ def MakeImg(
     qfi_values = [extract_scalar(f) for f in F]
 
     plt.figure(figsize=(10, 6))
-    plt.plot(tspan[1:], cfi_values, label='CFI (经典费舍尔信息量)', linestyle='--', color='blue')
+    plt.plot(tspan[1:], cfi_values, label='CFI (经典费舍尔信息量)', linestyle='--', color='blue', zorder=3)
     plt.plot(tspan[1:], qfi_values, label='QFI (量子费舍尔信息量)', linestyle='-', color='red')
     plt.xlabel('时间 (t)', fontsize=12)
     plt.ylabel('费舍尔信息量', fontsize=12)
-    plt.title(f'耗散系数 γ = {cam} 时的 CFI/QFI 演化', fontsize=14)
+    plt.title(
+        f'CFI/QFI 演化（ω = {omega:g}，γ = {cam:g}，T = {tspan[-1]:g}）\n'
+        f'终点 CFI = {cfi_values[-1]:.6g}，QFI = {qfi_values[-1]:.6g}',
+        fontsize=13
+    )
     plt.legend(fontsize=10)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()

@@ -1,0 +1,10 @@
+# Additional/repeated application requirements for the guided interface.
+# Install QuanEstimation and its Julia runtime following the upstream documentation.
+fastapi>=0.100
+pydantic>=2
+uvicorn
+numpy
+scipy
+matplotlib
+qutip
+quanestimation
